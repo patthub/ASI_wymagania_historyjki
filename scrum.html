@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temat 3. Scrum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="inner">
+  <div class="course">Architektura systemów informacyjnych<small>Zajęcia asynchroniczne</small></div>
+  <nav><a href="index.html">Start</a><a href="wymagania.html">Temat 1. Wymagania funkcjonalne</a><a href="historyjki.html">Temat 2. Historyjki użytkownika</a><a href="scrum.html" aria-current="page">Temat 3. Scrum</a><a href="jira.html">Temat 4. Jira</a></nav>
+</div></header>
+<div class="wrap">
+<aside class="toc"><b>W tym temacie</b><ol></ol></aside>
+<main>
+  <p class="crumbs">Start › Moduł 2 › Temat 3</p>
+  <h1>Temat 3. Scrum</h1>
+  <div class="info"><span>Czas: ok. 75 minut</span><span>Moduł 2. Scrum i Jira</span></div>
+
+  <div class="box">
+    <span class="label">Cele tematu</span>
+    <p>Po zakończeniu tego tematu będziesz umieć:</p>
+    <ul>
+      <li>wyjaśnić, na czym polega podejście zwinne i czym różni się od podejścia kaskadowego,</li>
+      <li>opisać trzy role w zespole scrumowym i ich odpowiedzialność,</li>
+      <li>wymienić wydarzenia Scruma i powiedzieć, po co jest każde z nich,</li>
+      <li>opisać artefakty Scruma: Product Backlog, Sprint Backlog i przyrost,</li>
+      <li>odróżnić Definicję Ukończenia od kryteriów akceptacji,</li>
+      <li>wyjaśnić, czym są punkty historyjek i prędkość zespołu.</li>
+    </ul>
+  </div>
+
+  <h2>3.1. Skąd się wziął Scrum?</h2>
+  <p>W temacie 1 zakładaliśmy, że wymagania zbieramy na początku projektu i zapisujemy je w specyfikacji. Tak wygląda praca w <b>modelu kaskadowym</b> (ang. <i>waterfall</i>): najpierw analiza, potem projekt, implementacja, testy i wdrożenie. Każdy etap zaczyna się dopiero po zakończeniu poprzedniego.</p>
+  <p>Model kaskadowy dobrze działa wtedy, gdy wymagania są znane i nie zmieniają się w trakcie projektu. W wielu projektach informatycznych tak nie jest. Zamawiający często dopiero po zobaczeniu pierwszej wersji systemu wie, czego naprawdę potrzebuje. Jeśli pierwszą działającą wersję pokazujemy po roku pracy, każda taka zmiana jest bardzo kosztowna (zob. punkt 1.1).</p>
+  <p>W 2001 roku grupa siedemnastu programistów i konsultantów opublikowała <b>Manifest Agile</b> (Manifest zwinnego wytwarzania oprogramowania). Zawiera on cztery wartości:</p>
+  <table>
+    <tr><th>Bardziej cenimy…</th><th>…niż</th></tr>
+    <tr><td>ludzi i interakcje</td><td>procesy i narzędzia</td></tr>
+    <tr><td>działające oprogramowanie</td><td>szczegółową dokumentację</td></tr>
+    <tr><td>współpracę z klientem</td><td>negocjacje umów</td></tr>
+    <tr><td>reagowanie na zmiany</td><td>realizację założonego planu</td></tr>
+  </table>
+  <p>Autorzy manifestu podkreślają, że elementy z prawej kolumny też mają wartość. Manifest nie mówi więc, że dokumentacja jest niepotrzebna, tylko że ważniejsze jest działające oprogramowanie.</p>
+  <p><b>Scrum</b> jest najpopularniejszą metodą zwinną. Opracowali go Ken Schwaber i Jeff Sutherland w pierwszej połowie lat 90. Nazwa pochodzi z rugby, gdzie oznacza młyn, czyli sytuację, w której cała drużyna wspólnie walczy o piłkę. Zasady Scruma opisuje krótki dokument <i>Scrum Guide</i>. Jego aktualna wersja pochodzi z 2020 roku i ma kilkanaście stron.</p>
+
+  <h3>Empiryzm</h3>
+  <p>Scrum opiera się na <b>empiryzmie</b>, czyli na założeniu, że decyzje podejmuje się na podstawie tego, co już się wydarzyło, a nie na podstawie szczegółowego planu przygotowanego na początku. Empiryzm w Scrumie ma trzy filary:</p>
+  <dl class="terms">
+    <dt>Przejrzystość</dt>
+    <dd>Wszyscy zainteresowani widzą, jaki jest stan pracy. Np. kierowniczka kliniki może w każdej chwili sprawdzić, które funkcje są już gotowe.</dd>
+    <dt>Inspekcja</dt>
+    <dd>Zespół regularnie sprawdza, jak postępuje praca i czy zmierza w dobrym kierunku.</dd>
+    <dt>Adaptacja</dt>
+    <dd>Jeśli inspekcja pokaże problem, zespół zmienia plan lub sposób pracy możliwie szybko.</dd>
+  </dl>
+  <p>W praktyce oznacza to pracę w krótkich cyklach. Po każdym cyklu zespół pokazuje działający fragment systemu, zbiera uwagi i na ich podstawie planuje kolejny cykl.</p>
+  <div class="box remember">
+    <span class="label">Zapamiętaj</span>
+    Scrum nie usuwa planowania. Planuje się w nim częściej, ale na krótszy okres: szczegółowo tylko najbliższe tygodnie, a dalszą przyszłość tylko ogólnie.
+  </div>
+
+  <h2>3.2. Zespół scrumowy</h2>
+  <p>Zespół scrumowy (ang. <i>Scrum Team</i>) jest niewielki, zwykle liczy nie więcej niż 10 osób. Nie ma w nim podzespołów ani hierarchii. Scrum Guide wyróżnia trzy rodzaje odpowiedzialności:</p>
+  <table>
+    <tr><th>Rola</th><th>Za co odpowiada</th></tr>
+    <tr><td><b>Product Owner</b></td><td>Za to, aby produkt dawał jak największą wartość. Prowadzi Product Backlog: dodaje do niego elementy, opisuje je i ustala ich kolejność. Jest jedną osobą, a nie komitetem.</td></tr>
+    <tr><td><b>Scrum Master</b></td><td>Za to, aby zespół rozumiał Scrum i stosował go skutecznie. Pomaga usuwać przeszkody, które spowalniają pracę, prowadzi zespół przez wydarzenia, jeśli jest taka potrzeba, i współpracuje z resztą organizacji.</td></tr>
+    <tr><td><b>Deweloperzy</b> (ang. <i>Developers</i>)</td><td>Za wykonanie pracy w sprincie: planują ją, wykonują i dbają o jakość. To nie tylko programiści, ale wszyscy, którzy tworzą produkt, np. testerzy, projektanci interfejsu, analitycy.</td></tr>
+  </table>
+  <p>W naszym przykładzie zespół scrumowy tworzący system dla kliniki wygląda następująco:</p>
+  <table>
+    <tr><th>Osoba</th><th>Rola w zespole</th></tr>
+    <tr><td>Marta</td><td>Product Owner. Pracuje w firmie, która tworzy system. Regularnie rozmawia z kierowniczką kliniki i z panią Ewą z recepcji.</td></tr>
+    <tr><td>Piotr</td><td>Scrum Master.</td></tr>
+    <tr><td>Kasia, Tomek, Ola, Bartek</td><td>Deweloperzy: dwie osoby programują, jedna zajmuje się testami, jedna projektuje interfejs i też programuje.</td></tr>
+  </table>
+  <p>Kierowniczka kliniki, pani Ewa i lekarze nie należą do zespołu scrumowego. Są <b>interesariuszami</b> (ang. <i>stakeholders</i>): mają wpływ na produkt i korzystają z niego, ale nie wykonują pracy w sprincie.</p>
+  <div class="box">
+    <span class="label">Zwróć uwagę</span>
+    Scrum Master nie jest kierownikiem projektu. Nie przydziela zadań i nie rozlicza ludzi z pracy. Deweloperzy sami decydują, kto i jak wykona zadania w sprincie. Product Owner decyduje o tym, <i>co</i> ma powstać i w jakiej kolejności, ale nie o tym, <i>jak</i> to zrobić.
+  </div>
+
+  <h2>3.3. Wydarzenia</h2>
+  <p>Praca w Scrumie odbywa się w <b>sprintach</b>. Sprint to okres o stałej długości, nie dłuższy niż miesiąc. Najczęściej trwa dwa tygodnie. Kolejny sprint zaczyna się od razu po zakończeniu poprzedniego. Wewnątrz sprintu odbywają się cztery wydarzenia. Każde ma maksymalny czas trwania (ang. <i>timebox</i>). Podane niżej limity dotyczą sprintu miesięcznego. Przy krótszych sprintach wydarzenia są zwykle krótsze.</p>
+  <table>
+    <tr><th>Wydarzenie</th><th>Kiedy</th><th>Maks. czas</th><th>Po co</th></tr>
+    <tr><td><b>Planowanie sprintu</b> (ang. <i>Sprint Planning</i>)</td><td>na początku sprintu</td><td>8 godzin</td><td>Zespół ustala cel sprintu, wybiera elementy z Product Backlogu i planuje, jak je zrealizować.</td></tr>
+    <tr><td><b>Daily Scrum</b></td><td>codziennie, o tej samej porze</td><td>15 minut</td><td>Deweloperzy sprawdzają postęp w stosunku do celu sprintu i w razie potrzeby zmieniają plan na kolejny dzień.</td></tr>
+    <tr><td><b>Przegląd sprintu</b> (ang. <i>Sprint Review</i>)</td><td>pod koniec sprintu</td><td>4 godziny</td><td>Zespół pokazuje interesariuszom, co powstało, i wspólnie z nimi ustala, co robić dalej.</td></tr>
+    <tr><td><b>Retrospektywa</b> (ang. <i>Sprint Retrospective</i>)</td><td>na samym końcu sprintu</td><td>3 godziny</td><td>Zespół rozmawia o tym, jak pracował, i wybiera, co poprawić w kolejnym sprincie.</td></tr>
+  </table>
+
+  <h3>Planowanie sprintu</h3>
+  <p>Podczas planowania zespół odpowiada na trzy pytania:</p>
+  <ol>
+    <li><b>Dlaczego ten sprint jest ważny?</b> Product Owner proponuje, jaką wartość może dać sprint, a cały zespół ustala <b>cel sprintu</b> (ang. <i>Sprint Goal</i>).</li>
+    <li><b>Co można zrobić w tym sprincie?</b> Deweloperzy wybierają z Product Backlogu elementy, które pozwolą osiągnąć cel. Biorą pod uwagę, ile pracy zrobili w poprzednich sprintach i ile osób będzie dostępnych.</li>
+    <li><b>Jak to zostanie zrobione?</b> Deweloperzy dzielą wybrane elementy na mniejsze zadania, zwykle na pracę na jeden dzień lub krótszą.</li>
+  </ol>
+  <p>Cel sprintu opisuje, po co jest sprint, a nie wymienia listy zadań. Dzięki temu, jeśli w trakcie sprintu okaże się, że jakiegoś elementu nie da się zrobić, zespół może zmienić zakres prac, ale nadal osiągnąć cel.</p>
+
+  <h3>Daily Scrum</h3>
+  <p>Daily Scrum to krótkie spotkanie deweloperów. Wiele zespołów prowadzi je według trzech pytań: co zrobiłem(-am) wczoraj, co zrobię dziś, co mi przeszkadza. Scrum Guide nie wymaga tej formy. Ważne jest tylko, aby po spotkaniu było wiadomo, czy zespół zdąży osiągnąć cel sprintu.</p>
+  <p>Szczegółowe problemy omawia się po spotkaniu, w mniejszym gronie. Daily Scrum nie jest raportem dla przełożonego.</p>
+
+  <h3>Przegląd sprintu</h3>
+  <p>Na przeglądzie zespół pokazuje działający system, a nie prezentację o nim. Interesariusze mogą sami z niego skorzystać i zgłosić uwagi. Product Owner na tej podstawie zmienia Product Backlog: dodaje nowe elementy, usuwa niepotrzebne, zmienia kolejność.</p>
+
+  <h3>Retrospektywa</h3>
+  <p>Retrospektywa dotyczy sposobu pracy zespołu, a nie produktu. Zespół zastanawia się, co działało dobrze, co sprawiało problemy i co zmienić. Dobra retrospektywa kończy się jedną lub dwiema konkretnymi zmianami, które zespół wprowadzi w kolejnym sprincie. Długa lista postanowień zwykle nie jest realizowana.</p>
+
+  <h3>Doprecyzowywanie Product Backlogu</h3>
+  <p>Poza czterema wydarzeniami zespół na bieżąco doprecyzowuje elementy Product Backlogu (ang. <i>Product Backlog refinement</i>). Product Owner i deweloperzy rozmawiają o elementach, które będą realizowane w najbliższych sprintach: dopisują kryteria akceptacji, dzielą zbyt duże historyjki i szacują pracochłonność. To jest właśnie „rozmowa” z modelu 3C z punktu 2.1. Scrum Guide nie traktuje doprecyzowywania jako osobnego wydarzenia. W starszych wersjach przewodnika zalecano, aby zajmowało nie więcej niż ok. 10% czasu zespołu.</p>
+
+  <h2>3.4. Artefakty</h2>
+  <p>Scrum ma trzy artefakty. Do każdego z nich przypisane jest <b>zobowiązanie</b>, czyli punkt odniesienia, według którego mierzy się postęp.</p>
+  <table>
+    <tr><th>Artefakt</th><th>Czym jest</th><th>Zobowiązanie</th></tr>
+    <tr><td><b>Product Backlog</b></td><td>Uporządkowana lista wszystkiego, co może trafić do produktu. Elementy na górze listy są opisane dokładnie, elementy na dole tylko ogólnie. Za listę odpowiada Product Owner.</td><td><b>Cel produktu</b> (ang. <i>Product Goal</i>): długoterminowy cel, do którego zmierza zespół.</td></tr>
+    <tr><td><b>Sprint Backlog</b></td><td>Elementy wybrane na bieżący sprint wraz z planem ich realizacji. Należy do deweloperów, którzy mogą go zmieniać w trakcie sprintu.</td><td><b>Cel sprintu</b> (ang. <i>Sprint Goal</i>).</td></tr>
+    <tr><td><b>Przyrost</b> (ang. <i>Increment</i>)</td><td>Działająca wersja produktu, która zawiera wszystko, co zostało ukończone do tej pory. W jednym sprincie może powstać kilka przyrostów.</td><td><b>Definicja Ukończenia</b> (ang. <i>Definition of Done</i>).</td></tr>
+  </table>
+  <p>Elementami Product Backlogu są najczęściej historyjki użytkownika z tematu 2. Mogą to też być błędy do poprawienia, zadania techniczne albo rozpoznania (spike).</p>
+  <div class="box example">
+    <span class="label">Przykład: cel produktu dla systemu kliniki</span>
+    Do końca marca klienci mogą umawiać, przekładać i odwoływać wizyty przez internet, a recepcja odbiera o połowę mniej telefonów w sprawie wizyt.
+  </div>
+
+  <h3>Definicja Ukończenia</h3>
+  <p>Definicja Ukończenia to lista warunków, które musi spełnić <i>każdy</i> element, aby uznać go za ukończony. Zespół ustala ją raz i stosuje do wszystkich elementów. Element, który nie spełnia definicji, nie jest pokazywany na przeglądzie sprintu i wraca do Product Backlogu.</p>
+  <div class="box example">
+    <span class="label">Definicja Ukończenia zespołu tworzącego system kliniki</span>
+    <ul>
+      <li>Kod został przejrzany przez inną osobę z zespołu.</li>
+      <li>Testy automatyczne przechodzą.</li>
+      <li>Wszystkie kryteria akceptacji zostały sprawdzone przez osobę, która nie pisała kodu.</li>
+      <li>Funkcja działa w przeglądarce na komputerze i na telefonie.</li>
+      <li>Funkcja jest wdrożona na środowisko testowe, z którego mogą korzystać interesariusze.</li>
+    </ul>
+  </div>
+  <p>Definicję Ukończenia łatwo pomylić z kryteriami akceptacji, które poznałeś(-aś) w punkcie 2.4:</p>
+  <table>
+    <tr><th></th><th>Kryteria akceptacji</th><th>Definicja Ukończenia</th></tr>
+    <tr><td>Dotyczą</td><td>jednej historyjki</td><td>wszystkich elementów</td></tr>
+    <tr><td>Opisują</td><td>co ma robić funkcja</td><td>jakość wykonania pracy</td></tr>
+    <tr><td>Kto ustala</td><td>Product Owner razem z deweloperami, dla każdej historyjki osobno</td><td>cały zespół, raz, i zmienia rzadko</td></tr>
+    <tr><td>Przykład</td><td>„Wtedy wizyta Burka zostanie przeniesiona na 12 listopada na 16:00”</td><td>„Kod został przejrzany przez inną osobę z zespołu”</td></tr>
+  </table>
+  <div class="box remember">
+    <span class="label">Zapamiętaj</span>
+    Historyjka jest ukończona dopiero wtedy, gdy spełnia swoje kryteria akceptacji <b>oraz</b> Definicję Ukończenia. „Zrobione, tylko jeszcze nieprzetestowane” oznacza w Scrumie „nieukończone”.
+  </div>
+
+  <h2>3.5. Szacowanie i prędkość zespołu</h2>
+  <p>Na kartach historyjek w temacie 2 pojawiały się liczby, np. „#07, 3 pkt”. To <b>punkty historyjek</b> (ang. <i>story points</i>). Scrum Guide ich nie wymaga, ale korzysta z nich bardzo wiele zespołów.</p>
+  <p>Punkty historyjek nie oznaczają godzin. Opisują <b>względną</b> wielkość pracy: historyjka za 5 punktów wymaga mniej więcej dwa razy więcej pracy niż historyjka za 2 punkty. W wielkości uwzględnia się ilość pracy, jej złożoność i niepewność. Zwykle używa się zmodyfikowanego ciągu Fibonacciego: 1, 2, 3, 5, 8, 13, 20. Przerwy między liczbami rosną, bo im większa historyjka, tym mniej dokładne jest jej oszacowanie. Historyjka za 13 lub 20 punktów zwykle nie spełnia kryterium S z INVEST i należy ją podzielić.</p>
+
+  <h3>Planning poker</h3>
+  <p>Popularną techniką szacowania jest <b>planning poker</b>. Przebiega on tak:</p>
+  <ol>
+    <li>Product Owner czyta historyjkę i odpowiada na pytania deweloperów.</li>
+    <li>Każdy deweloper wybiera kartę z liczbą punktów, ale jej nie pokazuje.</li>
+    <li>Wszyscy odkrywają karty jednocześnie. Dzięki temu nikt nie sugeruje się zdaniem innych.</li>
+    <li>Jeśli oszacowania się różnią, osoby z najniższym i najwyższym wynikiem wyjaśniają, dlaczego tak oceniły historyjkę. Potem zespół głosuje jeszcze raz.</li>
+  </ol>
+  <p>Najwięcej daje krok 4. Gdy Kasia ocenia historyjkę na 2 punkty, a Tomek na 8, zwykle okazuje się, że jedno z nich wie o czymś, czego nie wie drugie, np. że kalendarz lekarzy trzeba będzie pobierać z innego systemu.</p>
+
+  <h3>Prędkość zespołu</h3>
+  <p><b>Prędkość</b> (ang. <i>velocity</i>) to suma punktów historyjek ukończonych w sprincie. Liczy się tylko historyjki, które spełniają Definicję Ukończenia. Jeśli w trzech ostatnich sprintach zespół ukończył 18, 22 i 20 punktów, to podczas planowania kolejnego sprintu może przyjąć, że zrealizuje ok. 20 punktów.</p>
+  <div class="box">
+    <span class="label">Zwróć uwagę</span>
+    Prędkość służy zespołowi do planowania. Nie nadaje się do porównywania zespołów, bo każdy zespół inaczej rozumie wartość jednego punktu. Jeśli prędkość staje się miarą oceny pracowników, zespół zaczyna zawyżać oszacowania i liczba przestaje cokolwiek mówić.
+  </div>
+
+  <h2>3.6. Przykład: pierwszy sprint w projekcie kliniki</h2>
+  <p>Zobaczmy, jak wydarzenia i artefakty wyglądają w praktyce. Zespół pracuje w sprintach dwutygodniowych.</p>
+
+  <h3>Planowanie (poniedziałek, 3 godziny)</h3>
+  <p>Marta proponuje, aby zacząć od umawiania wizyt, bo to rozwiąże największy problem kliniki: telefon, który dzwoni cały dzień. Zespół ustala cel sprintu:</p>
+  <div class="box example">
+    <span class="label">Cel sprintu 1</span>
+    Klient może przez internet sprawdzić wolne terminy wybranego lekarza i umówić wizytę, a recepcja widzi te wizyty w kalendarzu.
+  </div>
+  <p>To pierwszy sprint, więc zespół nie zna jeszcze swojej prędkości. Deweloperzy wybierają elementy, które ich zdaniem zdążą ukończyć:</p>
+  <table>
+    <tr><th>Element</th><th>Punkty</th></tr>
+    <tr><td>#07 Przeglądanie wolnych terminów wybranego lekarza</td><td>3</td></tr>
+    <tr><td>#08 Umówienie wizyty w wolnym terminie</td><td>5</td></tr>
+    <tr><td>#09 Kalendarz wszystkich lekarzy dla recepcji</td><td>5</td></tr>
+    <tr><td>#10 Potwierdzenie wizyty e-mailem</td><td>3</td></tr>
+    <tr><td>#15 Zakładanie konta i logowanie klienta</td><td>3</td></tr>
+    <tr><td>Rozpoznanie: wysyłanie SMS-ów przez bramkę operatora</td><td>2</td></tr>
+    <tr><td><b>Razem</b></td><td><b>21</b></td></tr>
+  </table>
+  <p>Rozpoznanie dotyczące SMS-ów nie służy bezpośrednio celowi sprintu. Zespół bierze je, bo przypomnienia SMS są wysoko w Product Backlogu i bez rozpoznania nie da się ich oszacować.</p>
+
+  <h3>Daily Scrum (codziennie o 9:30)</h3>
+  <p>Trzeciego dnia Ola mówi, że nie może dokończyć testów historyjki #07, bo nie wiadomo, czy wizyty zaczynają się co 15, czy co 30 minut. Marta nie zna odpowiedzi. Po spotkaniu dzwoni do kierowniczki kliniki i jeszcze tego samego dnia przekazuje zespołowi odpowiedź: standardowa wizyta trwa 15 minut, ale szczepienie z badaniem 30 minut. Zespół dopisuje to jako nowe kryterium akceptacji.</p>
+
+  <h3>Przegląd sprintu (piątek drugiego tygodnia, 1 godzina)</h3>
+  <p>Na przegląd przychodzą kierowniczka kliniki i pani Ewa. Pani Ewa sama umawia próbną wizytę na telefonie i sprawdza, czy pojawiła się w kalendarzu recepcji. Historyjka #10 nie jest pokazywana, bo e-maile nie zostały jeszcze sprawdzone na wszystkich popularnych skrzynkach pocztowych, a więc historyjka nie spełnia Definicji Ukończenia.</p>
+  <p>Pani Ewa zwraca uwagę, że klient może teraz umówić wizytę z papugą u lekarza, który nie przyjmuje zwierząt egzotycznych. Marta dopisuje do Product Backlogu nową historyjkę i ustawia ją wysoko na liście.</p>
+
+  <h3>Retrospektywa (piątek, 1 godzina)</h3>
+  <p>Zespół zauważa, że kilka razy w sprincie czekał na odpowiedzi od kliniki. Postanawia, że Marta umówi się z kierowniczką kliniki na stałą, 15-minutową rozmowę dwa razy w tygodniu. Drugi problem to częste awarie środowiska testowego. Bartek dostaje na to czas w kolejnym sprincie.</p>
+
+  <h3>Wynik</h3>
+  <p>Zespół ukończył 18 z 21 zaplanowanych punktów. Historyjka #10 wraca do Product Backlogu i prawdopodobnie trafi do sprintu 2. Pierwsza znana prędkość zespołu wynosi 18 punktów.</p>
+
+  <h2>3.7. Częste nieporozumienia</h2>
+  <table>
+    <tr><th>Nieporozumienie</th><th>Jak jest naprawdę</th></tr>
+    <tr><td>„W Scrumie nie ma dokumentacji.”</td><td>Dokumentacji jest tyle, ile potrzeba. Reguły biznesowe i wymagania pozafunkcjonalne nadal trzeba gdzieś zapisać (punkt 2.6).</td></tr>
+    <tr><td>„Sprint to mały projekt kaskadowy: najpierw programujemy, a w ostatnie dwa dni testujemy.”</td><td>Testowanie odbywa się na bieżąco. Jeśli wszystkie historyjki są testowane na końcu, łatwo skończyć sprint bez żadnej ukończonej historyjki.</td></tr>
+    <tr><td>„Scrum Master to kierownik zespołu.”</td><td>Scrum Master nie przydziela pracy. Pomaga zespołowi pracować skutecznie.</td></tr>
+    <tr><td>„Product Owner to przedstawiciel klienta, który tylko zgłasza wymagania.”</td><td>Product Owner odpowiada za wartość produktu i podejmuje decyzje o kolejności prac. Musi mieć do tego uprawnienia.</td></tr>
+    <tr><td>„Jeśli nie zdążymy, przedłużymy sprint o kilka dni.”</td><td>Sprint ma stałą długość. Nieukończone elementy wracają do Product Backlogu.</td></tr>
+    <tr><td>„Stosujemy Scrum, ale bez retrospektyw, bo szkoda na nie czasu.”</td><td>Bez retrospektyw zespół traci jedyne wydarzenie poświęcone poprawie własnej pracy. Każde wydarzenie Scruma ma swój cel i pominięcie go zwykle szybko widać.</td></tr>
+  </table>
+
+  <h2>3.8. Podsumowanie</h2>
+  <div class="box">
+    <span class="label">Podsumowanie</span>
+    <ul>
+      <li>Scrum to metoda zwinna oparta na empiryzmie: przejrzystości, inspekcji i adaptacji.</li>
+      <li>Zespół scrumowy tworzą Product Owner, Scrum Master i deweloperzy.</li>
+      <li>Praca odbywa się w sprintach o stałej długości. Wydarzenia to planowanie sprintu, Daily Scrum, przegląd sprintu i retrospektywa.</li>
+      <li>Artefakty to Product Backlog, Sprint Backlog i przyrost. Ich zobowiązania to cel produktu, cel sprintu i Definicja Ukończenia.</li>
+      <li>Kryteria akceptacji dotyczą jednej historyjki, a Definicja Ukończenia wszystkich elementów.</li>
+      <li>Punkty historyjek opisują względną wielkość pracy. Prędkość pomaga planować kolejne sprinty.</li>
+    </ul>
+  </div>
+  <p>W następnym temacie zobaczysz, jak prowadzić Product Backlog i sprinty w narzędziu Jira.</p>
+
+  <h2>Literatura</h2>
+  <ul class="sources">
+    <li>K. Schwaber, J. Sutherland, <i>The Scrum Guide</i>, 2020, scrumguides.org (dostępne także po polsku).</li>
+    <li>K. Beck i in., <i>Manifest Agile</i>, 2001, agilemanifesto.org.</li>
+    <li>H. Takeuchi, I. Nonaka, <i>The New New Product Development Game</i>, „Harvard Business Review” 1986.</li>
+    <li>M. Cohn, <i>Agile Estimating and Planning</i>, Prentice Hall 2005.</li>
+    <li>E. Derby, D. Larsen, <i>Agile Retrospectives: Making Good Teams Great</i>, Pragmatic Bookshelf 2006.</li>
+  </ul>
+
+  <div class="next"><a href="historyjki.html">← Temat 2. Historyjki użytkownika</a><a href="jira.html">Temat 4. Jira →</a></div>
+</main>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
