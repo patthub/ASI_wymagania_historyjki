@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temat 4. Jira</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="inner">
+  <div class="course">Architektura systemów informacyjnych<small>Zajęcia asynchroniczne</small></div>
+  <nav><a href="index.html">Start</a><a href="wymagania.html">Temat 1. Wymagania funkcjonalne</a><a href="historyjki.html">Temat 2. Historyjki użytkownika</a><a href="scrum.html">Temat 3. Scrum</a><a href="jira.html" aria-current="page">Temat 4. Jira</a></nav>
+</div></header>
+<div class="wrap">
+<aside class="toc"><b>W tym temacie</b><ol></ol></aside>
+<main>
+  <p class="crumbs">Start › Moduł 2 › Temat 4</p>
+  <h1>Temat 4. Jira</h1>
+  <div class="info"><span>Czas: ok. 60 minut</span><span>Moduł 2. Scrum i Jira</span></div>
+
+  <div class="box">
+    <span class="label">Cele tematu</span>
+    <p>Po zakończeniu tego tematu będziesz umieć:</p>
+    <ul>
+      <li>wyjaśnić, do czego służy Jira i jakie są jej podstawowe pojęcia,</li>
+      <li>rozróżnić typy zgłoszeń: epik, historyjkę, zadanie, błąd i podzadanie,</li>
+      <li>zapisać historyjkę użytkownika jako zgłoszenie w Jirze,</li>
+      <li>opisać, jak w Jirze prowadzi się Product Backlog i sprint,</li>
+      <li>odczytać wykres spalania sprintu,</li>
+      <li>napisać proste zapytanie w języku JQL.</li>
+    </ul>
+  </div>
+
+  <h2>4.1. Czym jest Jira?</h2>
+  <p>Jira to narzędzie firmy Atlassian do planowania i śledzenia pracy zespołu. Powstała w 2002 roku jako system do zgłaszania błędów w oprogramowaniu. Dziś jest jednym z najczęściej używanych narzędzi w zespołach pracujących w Scrumie. Ma bezpłatny plan dla małych zespołów, więc można z niej korzystać np. w projekcie zaliczeniowym.</p>
+  <p>Podobne narzędzia to m.in. GitHub Projects, GitLab Issues, Azure Boards, YouTrack i Linear. Pojęcia, które poznasz w tym temacie, w każdym z nich wyglądają podobnie.</p>
+  <div class="box remember">
+    <span class="label">Zapamiętaj</span>
+    Jira nie jest Scrumem. To tylko narzędzie, w którym zapisuje się backlog i stan sprintu. Zespół, który nie rozmawia o historyjkach i nie robi retrospektyw, nie stosuje Scruma, nawet jeśli ma w Jirze tablicę ze sprintami.
+  </div>
+
+  <h2>4.2. Podstawowe pojęcia</h2>
+  <dl class="terms">
+    <dt>Projekt</dt>
+    <dd>Zbiór zgłoszeń dotyczących jednego produktu lub jednego zespołu. Każdy projekt ma krótki <b>klucz</b>, np. <code>KLIN</code> dla systemu kliniki.</dd>
+    <dt>Zgłoszenie (ang. <i>issue</i>, w nowszych wersjach <i>work item</i>)</dt>
+    <dd>Pojedynczy element pracy: historyjka, błąd, zadanie itd. Każde zgłoszenie ma identyfikator złożony z klucza projektu i numeru, np. <code>KLIN-14</code>. Identyfikator nie zmienia się, więc można go podawać w rozmowach, w opisach zmian w kodzie i w dokumentacji.</dd>
+    <dt>Tablica (ang. <i>board</i>)</dt>
+    <dd>Widok zgłoszeń w kolumnach odpowiadających ich statusom, np. „Do zrobienia”, „W toku”, „Gotowe”.</dd>
+    <dt>Przepływ pracy (ang. <i>workflow</i>)</dt>
+    <dd>Lista statusów, przez które przechodzi zgłoszenie, oraz dozwolone przejścia między nimi.</dd>
+  </dl>
+  <p>Atlassian w 2025 roku zmienił w interfejsie nazwę <i>issue</i> na <i>work item</i>. W dokumentacji, na forach i w starszych instalacjach nadal spotkasz nazwę <i>issue</i>. Po polsku najczęściej mówi się po prostu „zgłoszenie” albo „ticket”.</p>
+
+  <h3>Typy zgłoszeń</h3>
+  <p>W projekcie scrumowym Jira domyślnie udostępnia następujące typy zgłoszeń:</p>
+  <table>
+    <tr><th>Typ</th><th>Do czego służy</th><th>Przykład dla kliniki</th></tr>
+    <tr><td><b>Epik</b> (ang. <i>Epic</i>)</td><td>Duży obszar pracy, który obejmuje wiele historyjek i trwa dłużej niż jeden sprint.</td><td>KLIN-1 Umawianie wizyt przez internet</td></tr>
+    <tr><td><b>Historyjka</b> (ang. <i>Story</i>)</td><td>Historyjka użytkownika z tematu 2.</td><td>KLIN-14 Przełożenie wizyty przez internet</td></tr>
+    <tr><td><b>Zadanie</b> (ang. <i>Task</i>)</td><td>Praca, która nie daje bezpośrednio wartości użytkownikowi, ale jest potrzebna, np. rozpoznanie albo konfiguracja.</td><td>KLIN-21 Rozpoznanie: wysyłanie SMS-ów przez bramkę operatora</td></tr>
+    <tr><td><b>Błąd</b> (ang. <i>Bug</i>)</td><td>Działanie systemu niezgodne z oczekiwanym.</td><td>KLIN-37 Kalendarz recepcji nie pokazuje wizyt po 18:00</td></tr>
+    <tr><td><b>Podzadanie</b> (ang. <i>Subtask</i>)</td><td>Część historyjki, zadania lub błędu. Tworzą je deweloperzy podczas planowania sprintu.</td><td>KLIN-40 Testy przełożenia wizyty na telefonie</td></tr>
+  </table>
+  <p>Typy tworzą hierarchię. Epik jest elementem nadrzędnym dla historyjek, zadań i błędów, a one z kolei mogą mieć podzadania:</p>
+  <pre>KLIN-1  Epik: Umawianie wizyt przez internet
+ ├─ KLIN-7   Historyjka: Przeglądanie wolnych terminów wybranego lekarza
+ ├─ KLIN-8   Historyjka: Umówienie wizyty w wolnym terminie
+ ├─ KLIN-14  Historyjka: Przełożenie wizyty przez internet
+ │   ├─ KLIN-39  Podzadanie: Blokada przełożenia na mniej niż 24 h przed wizytą
+ │   └─ KLIN-40  Podzadanie: Testy przełożenia wizyty na telefonie
+ └─ KLIN-37  Błąd: Kalendarz recepcji nie pokazuje wizyt po 18:00</pre>
+  <div class="box">
+    <span class="label">Zwróć uwagę</span>
+    Podzadania nie są historyjkami. W punkcie 2.5 dzieliliśmy duże historyjki na mniejsze, z których każda daje wartość użytkownikowi. Podzadania to podział <i>pracy</i> nad jedną historyjką, więc mogą być techniczne, np. „Przygotować tabelę wizyt w bazie danych”.
+  </div>
+
+  <h2>4.3. Historyjka jako zgłoszenie</h2>
+  <p>Każde zgłoszenie ma zestaw pól. Poniżej znajdziesz historyjkę #14 z tematu 2 zapisaną w Jirze. Nazwy pól w polskiej wersji interfejsu mogą się nieznacznie różnić.</p>
+  <table>
+    <tr><th>Pole</th><th>Wartość</th></tr>
+    <tr><td>Klucz</td><td><code>KLIN-14</code></td></tr>
+    <tr><td>Typ</td><td>Historyjka</td></tr>
+    <tr><td>Podsumowanie (ang. <i>Summary</i>)</td><td>Przełożenie wizyty przez internet</td></tr>
+    <tr><td>Opis (ang. <i>Description</i>)</td><td>Treść historyjki „Jako… chcę… aby…” i kryteria akceptacji (zob. niżej).</td></tr>
+    <tr><td>Element nadrzędny (ang. <i>Parent</i>)</td><td>KLIN-1 Umawianie wizyt przez internet</td></tr>
+    <tr><td>Status</td><td>Do zrobienia</td></tr>
+    <tr><td>Osoba przypisana (ang. <i>Assignee</i>)</td><td>puste, do czasu aż ktoś z deweloperów weźmie historyjkę</td></tr>
+    <tr><td>Zgłaszający (ang. <i>Reporter</i>)</td><td>Marta</td></tr>
+    <tr><td>Priorytet</td><td>Średni</td></tr>
+    <tr><td>Oszacowanie (ang. <i>Story point estimate</i>)</td><td>3</td></tr>
+    <tr><td>Sprint</td><td>puste, historyjka jest w Product Backlogu</td></tr>
+    <tr><td>Etykiety (ang. <i>Labels</i>)</td><td><code>klient</code>, <code>mobile</code></td></tr>
+  </table>
+  <p>Opis historyjki:</p>
+  <pre class="gherkin"><b>Jako</b> właściciel zwierzęcia
+<b>chcę</b> przełożyć wizytę przez internet,
+<b>aby</b> nie musieć dzwonić do kliniki w godzinach jej pracy.
+
+Kryteria akceptacji
+
+<b>Scenariusz:</b> przełożenie wizyty na wolny termin
+  <b>Zakładając, że</b> Anna ma umówioną wizytę z psem Burkiem u dr. Nowaka 10 listopada o 10:00
+  <b>Oraz</b> dr Nowak ma wolny termin 12 listopada o 16:00
+  <b>Gdy</b> 8 listopada Anna przełoży wizytę na 12 listopada na 16:00
+  <b>Wtedy</b> wizyta Burka zostanie przeniesiona na 12 listopada na 16:00
+  <b>Oraz</b> termin 10 listopada o 10:00 będzie dostępny dla innych klientów
+
+<b>Scenariusz:</b> próba przełożenia wizyty mniej niż 24 godziny przed terminem
+  (…)
+
+Powiązane wymagania: FR-14</pre>
+  <p>Kilka zasad, które ułatwiają pracę z takimi zgłoszeniami:</p>
+  <ul>
+    <li>Podsumowanie ma być krótkie, bo to ono jest widoczne na tablicy. Pełna treść historyjki trafia do opisu.</li>
+    <li>Kryteria akceptacji zapisuje się w opisie albo w osobnym polu, jeśli zespół je dodał. Ważne, żeby wszyscy w zespole zapisywali je w tym samym miejscu.</li>
+    <li>Ustalenia z rozmów (np. odpowiedź kierowniczki kliniki o długości wizyt) zapisuje się w komentarzach do zgłoszenia. Po kilku tygodniach nikt nie będzie pamiętał, kto i kiedy coś ustalił.</li>
+    <li>Etykiety pomagają filtrować zgłoszenia, ale nie zastępują epików. Jeśli etykiet jest kilkadziesiąt, nikt ich nie używa.</li>
+  </ul>
+
+  <h2>4.4. Backlog i sprint w Jirze</h2>
+  <p>Przy zakładaniu projektu Jira pyta o szablon. Do pracy w Scrumie wybiera się szablon <b>Scrum</b>. Szablon <b>Kanban</b> nie ma sprintów: zgłoszenia przechodzą przez tablicę w sposób ciągły. Jira pyta też, czy projekt ma być zarządzany przez zespół (ang. <i>team-managed</i>), czy przez firmę (ang. <i>company-managed</i>). W projekcie zarządzanym przez zespół jego członkowie sami konfigurują pola i przepływ pracy, dlatego ten wariant jest prostszy na początek.</p>
+
+  <h3>Widok backlogu</h3>
+  <p>Widok <b>Backlog</b> ma dwie części. Na górze są sprinty: bieżący i przyszłe. Pod nimi znajduje się lista zgłoszeń, które nie trafiły jeszcze do żadnego sprintu. Ta lista to Product Backlog. Product Owner ustala kolejność, przeciągając zgłoszenia w górę i w dół.</p>
+  <p>Podczas planowania sprintu zespół:</p>
+  <ol>
+    <li>tworzy sprint przyciskiem <b>Utwórz sprint</b> (ang. <i>Create sprint</i>),</li>
+    <li>przeciąga do niego zgłoszenia z górnej części Product Backlogu; Jira pokazuje sumę punktów, którą można porównać z prędkością zespołu,</li>
+    <li>klika <b>Rozpocznij sprint</b> (ang. <i>Start sprint</i>), podaje daty i wpisuje cel sprintu.</li>
+  </ol>
+  <p>Cel sprintu wpisany w Jirze jest widoczny nad tablicą przez cały sprint. Warto go tam wpisać, bo pomaga w trakcie Daily Scrum.</p>
+
+  <h3>Tablica sprintu</h3>
+  <p>Po rozpoczęciu sprintu zgłoszenia pojawiają się na tablicy. Tak mogła wyglądać tablica w piątym dniu pierwszego sprintu z punktu 3.6:</p>
+  <figure>
+    <div class="board">
+      <div class="col"><h4>Do zrobienia</h4>
+        <div class="item">Potwierdzenie wizyty e-mailem<small><span>KLIN-10</span><span>3</span></small></div>
+        <div class="item">Zakładanie konta i logowanie klienta<small><span>KLIN-15</span><span>3</span></small></div>
+      </div>
+      <div class="col"><h4>W toku</h4>
+        <div class="item">Przeglądanie wolnych terminów wybranego lekarza<small><span>KLIN-7 · Ola</span><span>3</span></small></div>
+        <div class="item">Kalendarz wszystkich lekarzy dla recepcji<small><span>KLIN-9 · Kasia</span><span>5</span></small></div>
+      </div>
+      <div class="col"><h4>Gotowe</h4>
+        <div class="item">Rozpoznanie: wysyłanie SMS-ów przez bramkę operatora<small><span>KLIN-21 · Bartek</span><span>2</span></small></div>
+        <div class="item">Umówienie wizyty w wolnym terminie<small><span>KLIN-8 · Tomek</span><span>5</span></small></div>
+      </div>
+    </div>
+    <figcaption>Rys. 1. Tablica sprintu 1 w piątym dniu (uproszczony widok).</figcaption>
+  </figure>
+  <p>Deweloperzy sami przesuwają zgłoszenia między kolumnami i sami przypisują się do zgłoszeń. Na Daily Scrum zespół często omawia tablicę od prawej do lewej, czyli od zgłoszeń najbliższych ukończenia. Pomaga to skupić się na kończeniu rozpoczętej pracy, zanim zacznie się nową.</p>
+
+  <h3>Zakończenie sprintu</h3>
+  <p>Na koniec sprintu klika się <b>Zakończ sprint</b> (ang. <i>Complete sprint</i>). Jira pyta, co zrobić z nieukończonymi zgłoszeniami: przenieść je do Product Backlogu czy do następnego sprintu. W przykładzie z punktu 3.6 historyjka KLIN-10 wraca do Product Backlogu, a Marta decyduje, czy trafi do sprintu 2.</p>
+
+  <h2>4.5. Przepływ pracy</h2>
+  <p>Domyślny przepływ pracy ma trzy statusy: <b>Do zrobienia</b>, <b>W toku</b> i <b>Gotowe</b>. Zespoły często dodają kolejne statusy, aby lepiej widzieć, na jakim etapie jest praca. Zespół tworzący system kliniki używa takiego przepływu:</p>
+  <pre>Do zrobienia → W toku → Przegląd kodu → Testy → Gotowe
+                  ↑            │           │
+                  └────────────┴───────────┘  (zwrot do poprawy)</pre>
+  <p>Statusy warto powiązać z Definicją Ukończenia z punktu 3.4. Status „Przegląd kodu” odpowiada warunkowi „Kod został przejrzany przez inną osobę”, a status „Testy” warunkowi „Kryteria akceptacji zostały sprawdzone przez osobę, która nie pisała kodu”. Zgłoszenie trafia do kolumny „Gotowe” tylko wtedy, gdy spełnia całą Definicję Ukończenia.</p>
+  <div class="box">
+    <span class="label">Zwróć uwagę</span>
+    Każdy dodatkowy status oznacza dodatkowe przesuwanie zgłoszeń i dodatkową kolumnę na tablicy. Jeśli przepływ ma dziesięć statusów, tablica przestaje się mieścić na ekranie, a zgłoszenia przestają odzwierciedlać rzeczywisty stan pracy. Lepiej zacząć od kilku statusów i dodawać kolejne dopiero wtedy, gdy zespół widzi taką potrzebę, np. na retrospektywie.
+  </div>
+
+  <h2>4.6. Raporty</h2>
+  <p>Jira tworzy raporty automatycznie na podstawie zmian statusów zgłoszeń. W projekcie scrumowym najczęściej korzysta się z trzech.</p>
+
+  <h3>Wykres spalania sprintu</h3>
+  <p>Wykres spalania (ang. <i>burndown chart</i>) pokazuje, ile punktów pozostało do zrobienia w kolejnych dniach sprintu. Szara linia to idealne tempo pracy. Niebieska linia to rzeczywista liczba punktów do zrobienia.</p>
+  <figure>
+    <svg class="chart" viewBox="0 0 520 250" role="img" aria-label="Wykres spalania sprintu 1: od 21 punktów w dniu 0 do 3 punktów w dniu 10">
+      <g stroke="#dde2e7">
+        <line x1="40" y1="30" x2="490" y2="30"/><line x1="40" y1="90" x2="490" y2="90"/><line x1="40" y1="150" x2="490" y2="150"/>
+      </g>
+      <line x1="40" y1="210" x2="490" y2="210" stroke="#5f6b76"/>
+      <line x1="40" y1="20" x2="40" y2="210" stroke="#5f6b76"/>
+      <g font-size="12" fill="#5f6b76" text-anchor="end">
+        <text x="34" y="34">21</text><text x="34" y="94">14</text><text x="34" y="154">7</text><text x="34" y="214">0</text>
+      </g>
+      <g font-size="12" fill="#5f6b76" text-anchor="middle">
+        <text x="40" y="228">0</text><text x="85" y="228">1</text><text x="130" y="228">2</text><text x="175" y="228">3</text><text x="220" y="228">4</text><text x="265" y="228">5</text><text x="310" y="228">6</text><text x="355" y="228">7</text><text x="400" y="228">8</text><text x="445" y="228">9</text><text x="490" y="228">10</text>
+        <text x="265" y="246">dzień sprintu</text>
+      </g>
+      <line x1="40" y1="30" x2="490" y2="210" stroke="#8a96a3" stroke-width="2" stroke-dasharray="6 4"/>
+      <polyline fill="none" stroke="#1a66b8" stroke-width="3" points="40,30 85,30 130,30 130,47 220,47 220,90 310,90 310,116 355,116 355,141 400,141 400,184 490,184"/>
+    </svg>
+    <figcaption>Rys. 2. Wykres spalania sprintu 1 z punktu 3.6 (21 punktów, 10 dni roboczych).</figcaption>
+  </figure>
+  <p>Jak odczytać ten wykres:</p>
+  <ul>
+    <li>Przez pierwsze dwa dni linia jest płaska. Zespół pracował, ale nic nie zostało ukończone. Wykres spada tylko wtedy, gdy zgłoszenie trafi do statusu „Gotowe”.</li>
+    <li>Od 2. do 7. dnia linia jest powyżej idealnej, czyli zespół był opóźniony. W 8. dniu nadrobił zaległości.</li>
+    <li>Ostatnie dwa dni są znowu płaskie i sprint kończy się z 3 punktami do zrobienia. To historyjka KLIN-10, która nie spełniła Definicji Ukończenia.</li>
+  </ul>
+  <p>Wykres, który długo jest płaski, a potem gwałtownie spada w ostatnich dniach, oznacza zwykle, że zespół zaczyna wiele historyjek naraz i kończy je dopiero na końcu sprintu. To sygnał, że warto o tym porozmawiać na retrospektywie.</p>
+
+  <h3>Raport prędkości i raport sprintu</h3>
+  <p><b>Raport prędkości</b> (ang. <i>velocity report</i>) pokazuje dla kolejnych sprintów dwie liczby: ile punktów zespół zaplanował i ile ukończył. Na jego podstawie zespół planuje kolejne sprinty (punkt 3.5). <b>Raport sprintu</b> (ang. <i>sprint report</i>) wymienia zgłoszenia ukończone, nieukończone oraz te, które zostały dodane lub usunięte w trakcie sprintu.</p>
+
+  <h2>4.7. Wyszukiwanie zgłoszeń: JQL</h2>
+  <p>Gdy w projekcie jest kilkaset zgłoszeń, przydaje się wyszukiwanie zaawansowane. Jira ma do tego własny język zapytań JQL (ang. <i>Jira Query Language</i>). Jego składnia przypomina warunek <code>WHERE</code> w SQL.</p>
+  <table>
+    <tr><th>Zapytanie</th><th>Co zwraca</th></tr>
+    <tr><td><code>project = KLIN AND sprint in openSprints() AND assignee = currentUser()</code></td><td>moje zgłoszenia w bieżącym sprincie</td></tr>
+    <tr><td><code>project = KLIN AND type = Bug AND statusCategory != Done ORDER BY priority DESC</code></td><td>wszystkie nienaprawione błędy, od najważniejszych</td></tr>
+    <tr><td><code>parent = KLIN-1</code></td><td>wszystkie zgłoszenia w epiku „Umawianie wizyt przez internet”</td></tr>
+    <tr><td><code>project = KLIN AND labels = mobile AND created &gt;= -7d</code></td><td>zgłoszenia z etykietą <code>mobile</code> utworzone w ostatnim tygodniu</td></tr>
+  </table>
+  <p>Warunek <code>statusCategory != Done</code> działa niezależnie od tego, jak zespół nazwał swoje statusy, bo każdy status należy do jednej z trzech kategorii: do zrobienia, w toku albo gotowe. Zapytanie można zapisać jako <b>filtr</b> i udostępnić innym osobom albo wykorzystać na tablicy.</p>
+
+  <h2>4.8. Częste problemy</h2>
+  <table>
+    <tr><th>Problem</th><th>Co z tego wynika</th></tr>
+    <tr><td>Zgłoszenia mają tylko podsumowanie, bez opisu i kryteriów akceptacji.</td><td>Deweloper musi szukać osoby, która zgłoszenie dodała, albo zgaduje, co miała na myśli.</td></tr>
+    <tr><td>Tablica nie jest aktualizowana na bieżąco.</td><td>Tablica nie pokazuje rzeczywistego stanu pracy, więc nikt na nią nie patrzy. Znika przejrzystość, czyli pierwszy filar empiryzmu.</td></tr>
+    <tr><td>Product Backlog liczy kilkaset zgłoszeń, z których część ma kilka lat.</td><td>Trudno znaleźć to, co ważne. Product Owner powinien regularnie zamykać zgłoszenia, których nikt nie zrealizuje.</td></tr>
+    <tr><td>Historyjki podzielone według warstw technicznych: osobno „frontend”, „backend”, „baza danych”.</td><td>Żadne z tych zgłoszeń samo w sobie nie daje wartości użytkownikowi (punkt 2.5). Warstwy techniczne powinny być podzadaniami jednej historyjki.</td></tr>
+    <tr><td>Jira zastępuje rozmowę: pytania i decyzje są wyłącznie w komentarzach.</td><td>Ustalenia trwają kilka dni zamiast kilku minut. Komentarz powinien zapisywać wynik rozmowy, a nie ją zastępować.</td></tr>
+  </table>
+
+  <h2>4.9. Podsumowanie</h2>
+  <div class="box">
+    <span class="label">Podsumowanie</span>
+    <ul>
+      <li>Jira to narzędzie do prowadzenia backlogu i śledzenia pracy zespołu. Nie zastępuje Scruma.</li>
+      <li>Typy zgłoszeń tworzą hierarchię: epik, historyjka / zadanie / błąd, podzadanie.</li>
+      <li>Historyjkę zapisuje się jako zgłoszenie z krótkim podsumowaniem, opisem z kryteriami akceptacji i oszacowaniem w punktach.</li>
+      <li>Widok Backlog służy do porządkowania Product Backlogu i planowania sprintów, a tablica do śledzenia pracy w sprincie.</li>
+      <li>Statusy przepływu pracy warto powiązać z Definicją Ukończenia.</li>
+      <li>Wykres spalania pokazuje postęp sprintu, a raport prędkości pomaga planować kolejne sprinty.</li>
+      <li>JQL pozwala szybko znaleźć zgłoszenia według dowolnych pól.</li>
+    </ul>
+  </div>
+
+  <h2>Literatura</h2>
+  <ul class="sources">
+    <li>Atlassian, <i>Jira Software Cloud documentation</i>, support.atlassian.com/jira-software-cloud.</li>
+    <li>Atlassian, <i>Use advanced search with Jira Query Language (JQL)</i>, support.atlassian.com.</li>
+    <li>Atlassian, <i>Agile Coach: Scrum, Kanban, Burndown charts</i>, atlassian.com/agile.</li>
+    <li>K. Schwaber, J. Sutherland, <i>The Scrum Guide</i>, 2020, scrumguides.org.</li>
+  </ul>
+
+  <div class="next"><a href="scrum.html">← Temat 3. Scrum</a><a href="index.html">Start</a></div>
+</main>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
